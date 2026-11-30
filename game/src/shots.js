@@ -28,9 +28,9 @@ function seaBattle(g, S) {
   baseScene(g);
   hudShip(g, 24, 16, S.gold, S.hull, S.crew, S.cacao, S.powder);
   hudWind(g, 888, 16, S.heel, S.speed, S.wind, S.reload, S.kills, S.ports);
-  drawShip(g, 400, 390, 1, S.heel); drawSloop(g, 1025, 235, 1);
+  drawShip(g, 400, 390, 1, S.heel); drawSloop(g, 1065, 265, 1);
   g.font = `700 20px ${SANS}`; g.fillStyle = INK.parch; g.textAlign = 'center';
-  g.fillText('CRIMSON SLOOP', 1025, 320);
+  g.fillText('CRIMSON SLOOP', 1065, 350);
 }
 export function shotSail(g, S) {
   seaBattle(g, S);
@@ -73,9 +73,9 @@ export function shotPort(g, S, CARDS) {
   ballastBar(g, 330, 660, 620, 44, 120, 14);
   pill(g, 560, 726, 160, 48, INK.brass);
   pillText(g, 'SAIL ON', 640, 750, `700 28px ${SERIF}`, INK.ink);
-  drawShip(g, 260, 665, 0.5, 14);
+  drawShip(g, 250, 660, 0.5, 14);
   g.font = `700 18px ${SANS}`; g.fillStyle = INK.parch; g.textAlign = 'center';
-  g.fillText('BRINE MERIDIAN', 260, 732);
+  g.fillText('BRINE MERIDIAN', 250, 700);
   hintFooter(g, IDENTITY);
 }
 export function shotBattle(g, S) {
