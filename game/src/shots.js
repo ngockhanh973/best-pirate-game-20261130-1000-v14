@@ -22,15 +22,15 @@ function baseScene(g, scene = 'sea') {
   drawSun(g, 500, 52);
   drawIsle(g, 478, 138, 150, 'GULLREST'); drawIsle(g, 110, 268, 150, 'MARROW CAY');
   drawIsle(g, 795, 195, 150, 'SALTPIRE'); drawIsle(g, 110, 590, 150, 'COPPERLAW REACH');
-  drawIsle(g, 480, 665, 170, 'WRECKBELL SOUND');
+  if (scene !== 'battle') drawIsle(g, 480, 665, 170, 'WRECKBELL SOUND');
 }
 function seaBattle(g, S) {
-  baseScene(g);
+  baseScene(g, S.mode === 'battle' ? 'battle' : 'sea');
   hudShip(g, 24, 16, S.gold, S.hull, S.crew, S.cacao, S.powder);
   hudWind(g, 888, 16, S.heel, S.speed, S.wind, S.reload, S.kills, S.ports);
   drawShip(g, 400, 390, 1, S.heel); drawSloop(g, 1065, 265, 1);
   g.font = `700 20px ${SANS}`; g.fillStyle = INK.parch; g.textAlign = 'center';
-  g.fillText('CRIMSON SLOOP', 1065, 350);
+  g.fillText('CRIMSON SLOOP', 1065, 335);
 }
 export function shotSail(g, S) {
   seaBattle(g, S);
