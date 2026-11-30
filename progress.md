@@ -55,7 +55,7 @@ build + pre-submit + report only. Deadline 17:00 +07 01/12.
 - [x] check_ui.mjs 375px + 1280px
 - [x] show-me marks on 300px shots (badge + footer fixed?)
 - [x] Spec-compliance review vs brief (self, line by line)
-- [ ] pre-submit-check PASS → report
+- [x] pre-submit-check PASS (89.0% authored, unwritten 11.0%) → report
 
 ## §2b evidence (continued)
 3. senior-frontend check_ui.mjs: `node .../check_ui.mjs http://localhost:8140/
