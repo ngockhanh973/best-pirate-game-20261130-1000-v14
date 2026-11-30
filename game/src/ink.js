@@ -97,10 +97,11 @@ export function drawCompass(g, x, y, wind) {
   g.fillStyle = INK.parch; g.beginPath(); g.arc(x, y, 5, 0, Math.PI * 2); g.fill();
 }
 // Six-port chart. Route Copperlaw -> Gullrest -> Saltpire in brass.
-export function drawChart(g, x, y, w, h, ports, route) {
+// Labels are clamped inside the panel; compact shrinks type for small charts.
+export function drawChart(g, x, y, w, h, ports, route, compact = false) {
   g.fillStyle = 'rgba(12,40,51,0.92)'; rr(g, x, y, w, h, 12); g.fill();
   g.strokeStyle = INK.blood; g.lineWidth = 2; rr(g, x, y, w, h, 12); g.stroke();
-  txt(g, 'CHART — 6 PORTS', x + 16, y + 30, `700 20px ${SANS}`, INK.brass);
+  txt(g, 'CHART — 6 PORTS', x + 16, y + (compact ? 26 : 30), `700 ${compact ? 16 : 20}px ${SANS}`, INK.brass);
   const pts = {};
   for (const p of ports) pts[p.name] = [x + p.fx * w, y + p.fy * h];
   g.strokeStyle = INK.brass; g.lineWidth = 3; g.beginPath();
@@ -110,7 +111,8 @@ export function drawChart(g, x, y, w, h, ports, route) {
     const [px, py] = pts[p.name];
     g.fillStyle = p.done ? INK.brass : INK.parch;
     g.beginPath(); g.arc(px, py, p.done ? 8 : 6, 0, Math.PI * 2); g.fill();
-    txt(g, p.name, px, py + (p.above ? -16 : 26), `700 16px ${SANS}`, INK.parch, 'center');
+    const lx = Math.min(Math.max(px, x + 52), x + w - 52);
+    txt(g, p.name, lx, py + (p.above ? -14 : 24), `700 ${compact ? 14 : 16}px ${SANS}`, INK.parch, 'center');
   }
 }
 export const PORTS = [

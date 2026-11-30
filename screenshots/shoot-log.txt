@@ -1,0 +1,4 @@
+1-gameplay.jpg: {"mode":"sail","gold":1240,"heel":14,"speed":9.2,"wind":"NW 14 kt","hull":100,"crew":24,"cacao":12,"powder":8,"ballast":44,"kills":0,"ports":"1/6","picked":1,"fired":true,"dumped":false,"reload":3.6} | 1280x800 vs 1280x800
+2-decision.jpg: {"mode":"port","gold":1240,"heel":14,"speed":9.2,"wind":"NW 14 kt","hull":100,"crew":24,"cacao":12,"powder":8,"ballast":44,"kills":0,"ports":"1/6","picked":1,"fired":false,"dumped":false,"reload":3.6} | 1280x800 vs 1280x800
+3-battle.jpg: {"mode":"battle","gold":2460,"heel":9,"speed":8.4,"wind":"W 18 kt","hull":31,"crew":24,"cacao":18,"powder":6,"ballast":60,"kills":1,"ports":"2/6","picked":1,"fired":true,"dumped":true,"reload":4.1} | 1280x800 vs 1280x800
+4-debrief.jpg: {"mode":"tally","gold":2860,"heel":14,"speed":9.2,"wind":"NW 14 kt","hull":100,"crew":24,"cacao":12,"powder":8,"ballast":44,"kills":0,"ports":"1/6","picked":1,"fired":false,"dumped":false,"reload":3.6} | 1280x800 vs 1280x800

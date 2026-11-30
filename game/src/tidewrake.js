@@ -52,7 +52,7 @@ window.addEventListener('keydown', (e) => {
   } else if (S.mode === 'battle') {
     if (k === ' ') S.fired = true;
     if (k === 'c') dump();
-    if (k === 'enter' && S.dumped) S.mode = 'tally';
+    if (k === 'enter' && S.dumped) { S.mode = 'tally'; S.gold = 2860; }
   } else if (S.mode === 'tally' && k === 'enter') {
     Object.assign(S, { mode: 'sail', gold: 2860, heel: 14, speed: 9.2, wind: 'NW 14 kt',
       reload: 3.6, hull: 100, cacao: 18, powder: 6, ballast: 44, kills: 1,
@@ -65,7 +65,7 @@ cv.addEventListener('click', (e) => {
   const x = ((e.clientX - r.left) / r.width) * W, y = ((e.clientY - r.top) / r.height) * H;
   if (S.mode === 'port') {
     CARDS.forEach((c, i) => { if (x > 120 + i * 375 && x < 410 + i * 375 && y > 180 && y < 540) S.picked = i + 1; });
-    if (x > 560 && x < 720 && y > 714 && y < 762) buy();
+    if (x > 560 && x < 720 && y > 726 && y < 774) buy();
   }
   render();
 });

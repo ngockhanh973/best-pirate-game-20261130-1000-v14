@@ -11,7 +11,7 @@ export function hudShip(g, x, y, gold, hull, crew, cacao, powder) {
   panel(g, x, y, 392, 150);
   txt(g, 'BRINE MERIDIAN', x + 18, y + 40, `700 34px ${SERIF}`, INK.ink);
   txt(g, `GOLD ${gold.toLocaleString('en-US')}`, x + 18, y + 76, `800 24px ${SANS}`, INK.ink);
-  const bw = 190, bx = x + 128, by = y + 92;
+  const bw = 170, bx = x + 150, by = y + 92;
   txt(g, `HULL ${hull}%`, x + 18, y + 112, `800 22px ${SANS}`, INK.ink);
   g.fillStyle = '#D8C9A3'; rr(g, bx, by, bw, 20, 5); g.fill();
   g.fillStyle = hull > 50 ? INK.teal : INK.blood;
@@ -23,7 +23,7 @@ export function hudWind(g, x, y, heel, speed, wind, reload, kills, ports) {
   txt(g, `HEEL ${heel}°`, x + 18, y + 40, `700 34px ${SERIF}`, INK.ink);
   txt(g, `SPEED ${speed.toFixed(1)} kn`, x + 18, y + 76, `700 34px ${SERIF}`, INK.ink);
   txt(g, `WIND ${wind}`, x + 18, y + 112, `700 34px ${SERIF}`, INK.ink);
-  txt(g, `Reload ${reload}s · Kills ${kills} · Ports ${ports}`, x + 18, y + 140, `700 18px ${SANS}`, '#5A4632');
+  txt(g, `Reload ${reload}s · Kills ${kills} · Ports ${ports}`, x + 18, y + 140, `700 17px ${SANS}`, '#5A4632');
 }
 export function pill(g, x, y, w, h, fill, stroke) {
   g.fillStyle = fill; rr(g, x, y, w, h, h / 2); g.fill();
@@ -54,12 +54,11 @@ export function hintFooter(g, identity) {
   txt(g, label, 42, 786, `800 italic 20px ${SANS}`, INK.parch);
 }
 export function ballastBar(g, x, y, w, tonnes, max, heel) {
-  panel(g, x, y, w, 38);
-  txt(g, `BALLAST ${tonnes}t / ${max}t · HEEL ${heel}°`, x + 18, y + 26, `800 20px ${SANS}`, INK.ink);
-  const bw = 300, bx = x + w - bw - 92, by = y + 9;
-  g.fillStyle = '#D8C9A3'; rr(g, bx, by, bw, 20, 5); g.fill();
-  g.fillStyle = INK.teal; rr(g, bx, by, (bw * tonnes) / max, 20, 5); g.fill();
-  txt(g, `${Math.round((tonnes / max) * 100)}%`, x + w - 76, y + 26, `800 20px ${SANS}`, INK.teal);
+  panel(g, x, y, w, 56);
+  txt(g, `BALLAST ${tonnes}t / ${max}t · HEEL ${heel}°`, x + 18, y + 25, `800 20px ${SANS}`, INK.ink);
+  txt(g, `${Math.round((tonnes / max) * 100)}%`, x + w - 18, y + 25, `800 20px ${SANS}`, INK.teal, 'right');
+  g.fillStyle = '#D8C9A3'; rr(g, x + 18, y + 34, w - 36, 14, 5); g.fill();
+  g.fillStyle = INK.teal; rr(g, x + 18, y + 34, ((w - 36) * tonnes) / max, 14, 5); g.fill();
 }
 export function pickCard(g, x, y, w, h, c, picked) {
   panel(g, x, y, w, h);
@@ -82,8 +81,8 @@ export function ledgerRow(g, x, y, w, label, value) {
 }
 export function miniGraph(g, x, y, w, h, title, pts, color, labels) {
   panel(g, x, y, w, h);
-  txt(g, title, x + 14, y + 26, `800 18px ${SANS}`, INK.ink);
-  const top = y + 34, bot = y + h - 16, lo = Math.min(...pts) - 2, hi = Math.max(...pts) + 2;
+  txt(g, title, x + 14, y + 24, `800 16px ${SANS}`, INK.ink);
+  const top = y + 36, bot = y + h - 26, lo = Math.min(...pts) - 2, hi = Math.max(...pts) + 2;
   g.strokeStyle = color; g.lineWidth = 3; g.beginPath();
   pts.forEach((v, i) => {
     const px = x + 20 + (i * (w - 40)) / (pts.length - 1);
@@ -95,6 +94,6 @@ export function miniGraph(g, x, y, w, h, title, pts, color, labels) {
     const px = x + 20 + (i * (w - 40)) / (pts.length - 1);
     const py = bot - ((v - lo) / (hi - lo)) * (bot - top);
     g.fillStyle = color; g.beginPath(); g.arc(px, py, 6, 0, Math.PI * 2); g.fill();
-    txt(g, String(labels[i]), px, py - 12, `900 18px ${SANS_BLACK}`, color, 'center');
+    txt(g, String(labels[i]), px, py + 20, `900 16px ${SANS_BLACK}`, color, 'center');
   });
 }
